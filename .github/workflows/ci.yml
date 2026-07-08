@@ -1,0 +1,22 @@
+name: CI
+
+# The gate mirrors the Makefile: typecheck + format check.
+# The reproduce:* scripts hit live testnet (network-dependent, occasionally flaky) and are
+# NOT part of the push gate — see docs/decisions.md D9. Run them on demand or on a nightly schedule.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint

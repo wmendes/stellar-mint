@@ -1,0 +1,22 @@
+# dependencies
+node_modules/
+frontend/node_modules/
+
+# secrets — the keystore holds testnet secret keys; never commit
+.keystore.json
+.env
+.env.local
+frontend/.env.local
+
+# build output
+dist/
+frontend/dist/
+*.tsbuildinfo
+
+# editor / OS
+.DS_Store
+.vscode/
+.idea/
+
+# vercel
+.vercel

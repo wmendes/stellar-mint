@@ -11,7 +11,7 @@ import type { Asset } from "@stellar/stellar-sdk";
 import { assertTestnet } from "../../src/lib/network.js";
 import { ensureFunded } from "../../src/lib/friendbot.js";
 import { server } from "../../src/lib/horizon.js";
-import { opResultCodes, friendlyError } from "../../src/lib/horizon.js";
+import { allResultCodes, friendlyError } from "../../src/lib/horizon.js";
 
 /** Create a fresh random keypair and fund it via friendbot. */
 export async function freshAccount(label: string): Promise<Keypair> {
@@ -55,7 +55,7 @@ export async function assertFailsWith(
   try {
     await fn();
   } catch (e) {
-    const codes = opResultCodes(e);
+    const codes = allResultCodes(e);
     if (codes.some((c) => c.includes(expectedCode))) {
       console.log(`  ✓ ${msg} (got ${codes.join(", ") || expectedCode})`);
       return;

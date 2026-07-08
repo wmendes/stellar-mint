@@ -60,6 +60,18 @@ export function opResultCodes(e: unknown): string[] {
   return extras?.result_codes?.operations ?? [];
 }
 
+/**
+ * All result codes from a Horizon error — operation codes AND the transaction code (e.g.
+ * `tx_bad_auth` when a locked issuer signs). Used by assertions that don't care which level failed.
+ */
+export function allResultCodes(e: unknown): string[] {
+  const extras = (e as { response?: { data?: { extras?: HorizonExtras } } })?.response?.data
+    ?.extras;
+  const codes = [...(extras?.result_codes?.operations ?? [])];
+  if (extras?.result_codes?.transaction) codes.push(extras.result_codes.transaction);
+  return codes;
+}
+
 interface HorizonExtras {
   result_codes?: {
     transaction?: string;

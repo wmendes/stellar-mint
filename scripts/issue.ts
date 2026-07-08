@@ -1,8 +1,8 @@
 /**
- * issue.ts — apply asset.config.ts to issue + distribute the stablecoin (the shared demo asset).
+ * issue.ts — apply asset.config.ts to issue + govern + distribute the stablecoin.
  *
- * Class 1 form: trustlines + distribution of cBRL, using the shared keystore. (Class 2 extends this
- * to set issuer control flags BEFORE distribution and to optionally lock the issuer — see D11.)
+ * The ordering is the lesson (decisions.md D11): control flags are set on the issuer BEFORE any
+ * distribution, because clawback is not retroactive. The optional lock step is last and irreversible.
  *
  *   npm run issue
  */
@@ -14,29 +14,49 @@ import { writeArtifacts } from "../src/lib/artifacts.js";
 import config from "../asset.config.js";
 import { changeTrust } from "../src/operations/trustline.js";
 import { distribute } from "../src/operations/issue.js";
+import { setIssuerFlags, authorizeTrustline, lockIssuer } from "../src/operations/flags.js";
 
 async function main() {
   assertTestnet();
   const keys = loadKeystore();
   const assets = resolveAssets(keys);
   const { stablecoin } = assets;
-  const { totalSupply, userGrant } = config.stablecoin;
+  const { flags, totalSupply, userGrant, lockIssuer: doLock } = config.stablecoin;
 
   console.log(`Issuing ${stablecoin.getCode()}:${stablecoin.getIssuer()}\n`);
 
-  // 1. Distributor consents to hold cBRL.
-  console.log("  distributor changeTrust(cBRL) ...");
+  // 1. FLAGS FIRST (D11) — authority must be encoded before any token exists.
+  console.log(
+    `  1. issuer flags: authRequired=${flags.authRequired} authRevocable=${flags.authRevocable} clawback=${flags.clawbackEnabled}`,
+  );
+  await send(keys.issuer, [setIssuerFlags(flags)]);
+
+  // 2. Trustlines — consent must exist before receiving.
+  console.log("  2. distributor + user changeTrust(cBRL)");
   await send(keys.distributor, [changeTrust(stablecoin)]);
-
-  // 2. Issue the supply: issuer pays the distributor (this CREATES supply).
-  console.log(`  issuer → distributor: ${totalSupply} cBRL ...`);
-  await send(keys.issuer, [distribute(stablecoin, keys.distributor.publicKey(), totalSupply)]);
-
-  // 3. User consents, then receives a grant from the distributor.
-  console.log("  user changeTrust(cBRL) ...");
   await send(keys.user, [changeTrust(stablecoin)]);
-  console.log(`  distributor → user: ${userGrant} cBRL ...`);
+
+  // 3. Authorize trustlines (required under AUTH_REQUIRED).
+  if (flags.authRequired) {
+    console.log("  3. issuer authorizes both trustlines");
+    await send(keys.issuer, [
+      authorizeTrustline(keys.distributor.publicKey(), stablecoin),
+      authorizeTrustline(keys.user.publicKey(), stablecoin),
+    ]);
+  }
+
+  // 4. Distribute — now, and only now, does supply come into existence.
+  console.log(
+    `  4. distribute: issuer → distributor (${totalSupply}); distributor → user (${userGrant})`,
+  );
+  await send(keys.issuer, [distribute(stablecoin, keys.distributor.publicKey(), totalSupply)]);
   await send(keys.distributor, [distribute(stablecoin, keys.user.publicKey(), userGrant)]);
+
+  // 5. Optional, irreversible: lock the issuer for a credibly fixed supply.
+  if (doLock) {
+    console.log("  5. LOCK issuer (masterWeight: 0) — IRREVERSIBLE");
+    await send(keys.issuer, [lockIssuer()]);
+  }
 
   writeArtifacts(
     {
@@ -52,10 +72,14 @@ async function main() {
       },
       poolId: assets.poolId,
     },
-    `issue: distributed ${totalSupply} cBRL (Class 1: ungoverned; flags applied from Class 2)`,
+    `issue: flags→trustlines→distribute (${totalSupply} cBRL)${doLock ? " + locked issuer" : ""}`,
   );
 
-  console.log(`\n✅ Issued + distributed cBRL. (No control flags yet — that's Class 2.)`);
+  console.log(
+    `\n✅ Issued ${stablecoin.getCode()} with control flags applied before distribution.`,
+  );
+  if (doLock)
+    console.log("   Issuer is LOCKED — supply is now fixed and no further issuance is possible.");
 }
 
 main().catch((e) => {

@@ -1,0 +1,30 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: oklch(0.22 0.02 260);
+  --color-paper: oklch(0.98 0.005 260);
+  --color-brand: oklch(0.62 0.16 250);
+  --color-brand-ink: oklch(0.42 0.14 250);
+  --color-mint: oklch(0.72 0.14 165);
+  --color-danger: oklch(0.58 0.19 25);
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+  color-scheme: light dark;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+@media (prefers-color-scheme: dark) {
+  body {
+    background: oklch(0.18 0.02 260);
+    color: oklch(0.95 0.01 260);
+  }
+}

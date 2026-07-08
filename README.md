@@ -93,9 +93,12 @@ cd frontend && npm install && npm run dev
 
 ## Status
 
-**🚧 In progress.** Building the 3 classes incrementally on cumulative branches
-(`class-1-emissao-trustlines` … `class-3-liquidez-amm`; tags `v0.1-consentimento` … `v0.3-mercado`).
-`main` integrates everything. See [`docs/implementation-plan.md`](docs/implementation-plan.md) for phase
-status; open questions are at the bottom of [`docs/decisions.md`](docs/decisions.md).
+**✅ Complete — all 3 classes built and verified on testnet.** Each `reproduce:class-N` runs green
+end-to-end (issue + `op_no_trust`; authorize/freeze/clawback + the non-retroactive-clawback bug + the
+irreversible lock; pool deposit + strict-send swap + withdraw). Cumulative branches
+(`class-1-emissao-trustlines` … `class-3-liquidez-amm`; tags `v0.1-consentimento` … `v0.3-mercado`) mark
+each checkpoint; `main` integrates everything, including the holder-facing frontend. See
+[`docs/implementation-plan.md`](docs/implementation-plan.md); open questions are at the bottom of
+[`docs/decisions.md`](docs/decisions.md).
 
 > `cBRL` and `USDx` are fictional, testnet-only assets used for teaching. They are not financial products.

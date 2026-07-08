@@ -14,7 +14,7 @@ class branches**. Every class ends with a green `npm run reproduce:class-N` on t
 | Phase | Builds | Branch | Tag | Status |
 |---|---|---|---|---|
 | 0 | Scaffolding (service layer, `asset.config.ts`, bootstrap) | — | — | ✅ |
-| 1 | Class 1 — trustline + issue ops, `issue.ts`, reproduce:class-1 | `class-1-emissao-trustlines` | `v0.1-consentimento` | 🔵 |
+| 1 | Class 1 — trustline + issue ops, `issue.ts`, reproduce:class-1 | `class-1-emissao-trustlines` | `v0.1-consentimento` | ✅ |
 | 2 | Class 2 — flags + clawback ops, config flags, reproduce:class-2 | `class-2-controle-stablecoin` | `v0.2-controle` | ⬜ |
 | 3 | Class 3 — amm + swap ops, reproduce:class-3 | `class-3-liquidez-amm` | `v0.3-mercado` | ⬜ |
 | 4 | Frontend (holder-facing dApp) | `main` | — | ⬜ |
@@ -43,7 +43,7 @@ Service layer (`src/lib/*`), declarative `asset.config.ts`, `scripts/bootstrap.t
 (`typecheck` + `lint`), and CI. `npm run bootstrap` verified against testnet (three funded accounts +
 artifacts written).
 
-### Phase 1 — Class 1: Emissão & Trustlines 🔵
+### Phase 1 — Class 1: Emissão & Trustlines ✅
 `src/operations/{trustline,issue}.ts`, `scripts/issue.ts`, `scripts/reproduce/class-1.ts`. Reproduce:
 distribute cBRL through a trustline; force and assert `op_no_trust` on the no-trustline path. Ships as
 `class-1-emissao-trustlines` / `v0.1-consentimento`.

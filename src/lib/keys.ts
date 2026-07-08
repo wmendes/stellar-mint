@@ -35,9 +35,10 @@ export function loadKeystore(): Record<Role, Keypair> {
     );
   }
   const store = JSON.parse(readFileSync(KEYSTORE_PATH, "utf8")) as Keystore;
-  return Object.fromEntries(
-    ROLES.map((r) => [r, Keypair.fromSecret(store[r])]),
-  ) as Record<Role, Keypair>;
+  return Object.fromEntries(ROLES.map((r) => [r, Keypair.fromSecret(store[r])])) as Record<
+    Role,
+    Keypair
+  >;
 }
 
 /** Load the keystore if present, otherwise create a fresh one. Used by bootstrap. */

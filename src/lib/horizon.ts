@@ -36,7 +36,8 @@ function isTransient(e: unknown): boolean {
  * (e.g. `op_no_trust`, `op_low_reserve`, `tx_bad_auth`). Never returns `[object Object]`.
  */
 export function friendlyError(e: unknown): string {
-  const extras = (e as { response?: { data?: { extras?: HorizonExtras } } })?.response?.data?.extras;
+  const extras = (e as { response?: { data?: { extras?: HorizonExtras } } })?.response?.data
+    ?.extras;
   if (extras?.result_codes) {
     const { transaction, operations } = extras.result_codes;
     const parts: string[] = [];
@@ -54,7 +55,8 @@ export function friendlyError(e: unknown): string {
 
 /** Extract the operation result codes (e.g. `["op_no_trust"]`) if present, for assertions. */
 export function opResultCodes(e: unknown): string[] {
-  const extras = (e as { response?: { data?: { extras?: HorizonExtras } } })?.response?.data?.extras;
+  const extras = (e as { response?: { data?: { extras?: HorizonExtras } } })?.response?.data
+    ?.extras;
   return extras?.result_codes?.operations ?? [];
 }
 

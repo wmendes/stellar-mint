@@ -36,7 +36,8 @@ export function resolveAssets(keys: Record<Role, Keypair>): ResolvedAssets {
   const usd = new Asset(config.usd.code, keys[config.usd.issuer].publicKey());
 
   // Canonical ordering is mandatory for a LiquidityPoolAsset (a real first-timer gotcha).
-  const [assetA, assetB] = Asset.compare(stablecoin, usd) <= 0 ? [stablecoin, usd] : [usd, stablecoin];
+  const [assetA, assetB] =
+    Asset.compare(stablecoin, usd) <= 0 ? [stablecoin, usd] : [usd, stablecoin];
   const pool = new LiquidityPoolAsset(assetA, assetB, LiquidityPoolFeeV18);
   const poolId = getLiquidityPoolId("constant_product", pool.getLiquidityPoolParameters()).toString(
     "hex",

@@ -17,11 +17,7 @@ import { NETWORK_PASSPHRASE } from "./network.js";
  *
  * The source account is loaded fresh so the sequence number is always current.
  */
-export async function send(
-  source: Keypair,
-  ops: xdr.Operation[],
-  extraSigners: Keypair[] = [],
-) {
+export async function send(source: Keypair, ops: xdr.Operation[], extraSigners: Keypair[] = []) {
   const account = await server.loadAccount(source.publicKey());
   const builder = new TransactionBuilder(account, {
     fee: BASE_FEE,

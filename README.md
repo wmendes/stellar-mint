@@ -49,7 +49,6 @@ codificada?"**
 | [`docs/frontend-and-testnet.md`](docs/frontend-and-testnet.md) | Frontend stack, wallet, and testnet notes. |
 | [`docs/glossary.md`](docs/glossary.md) | Shared vocabulary (issuer, trustline, authorize, freeze, clawback, AMM…). |
 | [`docs/implementation-plan.md`](docs/implementation-plan.md) | Phased build plan, class branches/tags, and live status. |
-| [`docs/curriculum/`](docs/curriculum/) | The 3-class syllabus (EN spec + PT deck + PT presenter guide per class). |
 
 ---
 

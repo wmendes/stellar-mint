@@ -97,7 +97,7 @@ student can check out any class branch and get a runnable project up to that les
 ## D13 — Three-part Definition of Done per class
 **Decision:** A class is done only when (1) `npm run typecheck` + `npm run lint` are green, (2) its
 `npm run reproduce:class-N` runs end-to-end on a clean checkout via one documented command, and (3) the
-relevant `/docs`, curriculum trio, and this decision log are updated.
+relevant `/docs` and this decision log are updated.
 **Why:** Ties done-ness to the runnable class demo, so the build stays aligned with the course (album D11).
 
 ## D14 — Teach ≥1 real bug + ≥1 honest limit per class

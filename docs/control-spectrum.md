@@ -82,8 +82,8 @@ arc: **the asset is born (Class 1), is governed (Class 2), and is set loose in a
 
 | Class | Title | Region of the spectrum | What it builds |
 |---|---|---|---|
-| [1](curriculum/class-1-emissao-trustlines.md) | Emissão & Trustlines | Left of the axis + the axis itself | Issue `cBRL`; trustlines as consent; distribute |
-| [2](curriculum/class-2-controle-stablecoin.md) | Controle de Ativos & Stablecoins | Right of the axis + renunciation | Auth flags, freeze, clawback, lock-the-issuer |
-| [3](curriculum/class-3-liquidez-amm.md) | Liquidez & AMM Nativo | Off the axis — control ceded to code | Liquidity pool, deposit, path-payment swap |
+| 1 (`class-1-emissao-trustlines`) | Emissão & Trustlines | Left of the axis + the axis itself | Issue `cBRL`; trustlines as consent; distribute |
+| 2 (`class-2-controle-stablecoin`) | Controle de Ativos & Stablecoins | Right of the axis + renunciation | Auth flags, freeze, clawback, lock-the-issuer |
+| 3 (`class-3-liquidez-amm`) | Liquidez & AMM Nativo | Off the axis — control ceded to code | Liquidity pool, deposit, path-payment swap |
 
-See the full syllabus in [`curriculum/`](curriculum/).
+Each class ships on its own cumulative branch (see [`implementation-plan.md`](implementation-plan.md)).

@@ -69,5 +69,5 @@ boots; full wallet flow is a manual browser step.
 A class is done only when (decisions.md D13):
 1. `npm run typecheck` and `npm run lint` are green.
 2. `npm run reproduce:class-N` runs end-to-end on a clean checkout via one documented command.
-3. The relevant `/docs`, the class's curriculum trio, and `decisions.md` are updated (including this
+3. The relevant `/docs` and `decisions.md` are updated (including this
    Status column).

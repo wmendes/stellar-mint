@@ -60,4 +60,3 @@ artifacts file keeps a `history` array so prior runs are not silently lost.
 Each class's `scripts/reproduce/class-N.ts` is self-contained: it bootstraps/loads accounts and runs that
 class's flow end-to-end, asserting the expected on-chain outcomes (and the expected *failures*, like
 `op_no_trust`). They hit live testnet and are the acceptance gate for each class (decisions.md D9/D13).
-See each [class syllabus](curriculum/) for the exact steps.

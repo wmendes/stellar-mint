@@ -97,7 +97,6 @@ Read these, in order, before touching code:
 3. [`docs/architecture.md`](./docs/architecture.md) — the accounts, the asset, and the authority map.
 4. [`docs/decisions.md`](./docs/decisions.md) — an ADR-style log of *why* each choice was made. Read it
    before proposing a change, so you don't re-litigate a settled decision.
-5. [`docs/curriculum/`](./docs/curriculum/) — how each class teaches its region of the spectrum.
 
 ### The project layout
 

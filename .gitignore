@@ -8,6 +8,9 @@ frontend/node_modules/
 .env.local
 frontend/.env.local
 
+# instructor-only curriculum materials (kept local, never published)
+docs/curriculum/
+
 # build output
 dist/
 frontend/dist/

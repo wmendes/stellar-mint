@@ -30,18 +30,24 @@ export interface ResolvedAssets {
   poolId: string;
 }
 
-/** Resolve the course's assets (cBRL, USDx, and their pool) from a loaded keystore. */
-export function resolveAssets(keys: Record<Role, Keypair>): ResolvedAssets {
-  const stablecoin = new Asset(config.stablecoin.code, keys[config.stablecoin.issuer].publicKey());
-  const usd = new Asset(config.usd.code, keys[config.usd.issuer].publicKey());
-
-  // Canonical ordering is mandatory for a LiquidityPoolAsset (a real first-timer gotcha).
-  const [assetA, assetB] =
-    Asset.compare(stablecoin, usd) <= 0 ? [stablecoin, usd] : [usd, stablecoin];
+/**
+ * Build a constant-product pool for two assets. The protocol requires the reserves in canonical
+ * (sorted) order — construct a LiquidityPoolAsset out of order and it throws (a real first-timer
+ * gotcha). We sort with `Asset.compare` so callers never have to.
+ */
+export function makePool(x: Asset, y: Asset): { pool: LiquidityPoolAsset; poolId: string } {
+  const [assetA, assetB] = Asset.compare(x, y) <= 0 ? [x, y] : [y, x];
   const pool = new LiquidityPoolAsset(assetA, assetB, LiquidityPoolFeeV18);
   const poolId = getLiquidityPoolId("constant_product", pool.getLiquidityPoolParameters()).toString(
     "hex",
   );
+  return { pool, poolId };
+}
 
+/** Resolve the course's assets (cBRL, USDx, and their pool) from a loaded keystore. */
+export function resolveAssets(keys: Record<Role, Keypair>): ResolvedAssets {
+  const stablecoin = new Asset(config.stablecoin.code, keys[config.stablecoin.issuer].publicKey());
+  const usd = new Asset(config.usd.code, keys[config.usd.issuer].publicKey());
+  const { pool, poolId } = makePool(stablecoin, usd);
   return { stablecoin, usd, pool, poolId };
 }

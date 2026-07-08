@@ -34,6 +34,27 @@ export async function balanceOf(accountId: string, asset: Asset): Promise<string
   return line ? line.balance : "0";
 }
 
+/** Read a pool's reserves (keyed by "code:issuer" / "native") and total shares. */
+export async function poolInfo(
+  poolId: string,
+): Promise<{ reserves: Record<string, string>; totalShares: string }> {
+  const p = await server.liquidityPools().liquidityPoolId(poolId).call();
+  const reserves: Record<string, string> = {};
+  for (const r of p.reserves) reserves[r.asset] = r.amount;
+  return { reserves, totalShares: p.total_shares };
+}
+
+/** Read a holder's pool-share balance for `poolId` (returns "0" if none). */
+export async function poolShares(accountId: string, poolId: string): Promise<string> {
+  const acc = await server.loadAccount(accountId);
+  const line = acc.balances.find(
+    (b) =>
+      b.asset_type === "liquidity_pool_shares" &&
+      (b as { liquidity_pool_id?: string }).liquidity_pool_id === poolId,
+  );
+  return line ? line.balance : "0";
+}
+
 export function step(title: string): void {
   console.log(`\n▶ ${title}`);
 }

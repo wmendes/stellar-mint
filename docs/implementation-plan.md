@@ -16,7 +16,7 @@ class branches**. Every class ends with a green `npm run reproduce:class-N` on t
 | 0 | Scaffolding (service layer, `asset.config.ts`, bootstrap) | — | — | ✅ |
 | 1 | Class 1 — trustline + issue ops, `issue.ts`, reproduce:class-1 | `class-1-emissao-trustlines` | `v0.1-consentimento` | ✅ |
 | 2 | Class 2 — flags + clawback ops, config flags, reproduce:class-2 | `class-2-controle-stablecoin` | `v0.2-controle` | ✅ |
-| 3 | Class 3 — amm + swap ops, reproduce:class-3 | `class-3-liquidez-amm` | `v0.3-mercado` | ⬜ |
+| 3 | Class 3 — amm + swap ops, reproduce:class-3 | `class-3-liquidez-amm` | `v0.3-mercado` | ✅ |
 | 4 | Frontend (holder-facing dApp) | `main` | — | ⬜ |
 
 Status legend: ⬜ todo · 🔵 in progress · ✅ done. **The Status column is the single source of truth** —
@@ -53,7 +53,7 @@ distribute cBRL through a trustline; force and assert `op_no_trust` on the no-tr
 `scripts/reproduce/class-2.ts`. Reproduce: authorize → freeze → clawback → lock, asserting each. Ships as
 `class-2-controle-stablecoin` / `v0.2-controle`.
 
-### Phase 3 — Class 3: Liquidez & AMM ⬜
+### Phase 3 — Class 3: Liquidez & AMM ✅
 `src/operations/{amm,swap}.ts`, `scripts/reproduce/class-3.ts`. Reproduce: seed a `cBRL/USDx` pool,
 strict-send swap (assert the price moved), withdraw. Ships as `class-3-liquidez-amm` / `v0.3-mercado`.
 
